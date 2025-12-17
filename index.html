@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Liga Pokémon - Registros Oficiais</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body { margin:0; font-family:Arial, Helvetica, sans-serif; background:#0f1220; color:#eaeaf0; }
+    header { padding:20px; text-align:center; font-size:28px; font-weight:bold; background:#111; }
+
+    .tabs { display:flex; flex-wrap:wrap; justify-content:center; background:#1a1f3c; }
+    .tabs button {
+      background:none; border:none; color:#fff; padding:12px 18px; cursor:pointer; font-weight:bold;
+    }
+    .tabs button.active { background:#ff8c00; color:#000; border-radius:8px; }
+
+    .container { padding:20px; max-width:1200px; margin:auto; }
+    .trainer { display:none; border-radius:14px; padding:18px; box-shadow:0 4px 12px rgba(0,0,0,0.4); }
+    .trainer.active { display:block; }
+
+    .trainer h2 { margin-top:0; font-size:24px; }
+    .meta { font-size:14px; margin-bottom:12px; opacity:0.9; }
+
+    .pokemon-list {
+      display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px;
+    }
+    .pokemon {
+      background:rgba(0,0,0,0.35); border-radius:10px; padding:10px; text-align:center; font-weight:bold;
+    }
+    .legendary { border:2px solid gold; color:gold; }
+
+    /* CORES POR TIPO */
+    .planta { background:linear-gradient(135deg,#1f6f3d,#2ecc71); }
+    .agua { background:linear-gradient(135deg,#1e3c72,#2a5298); }
+    .eletrico { background:linear-gradient(135deg,#f7971e,#ffd200); color:#000; }
+    .psiquico { background:linear-gradient(135deg,#6a0572,#ab83a1); }
+    .fogo { background:linear-gradient(135deg,#ff512f,#f09819); }
+
+    footer { text-align:center; padding:15px; font-size:13px; opacity:0.7; }
+  </style>
+</head>
+<body>
+
+<header>Liga Pokémon — Registros Oficiais</header>
+
+<div class="tabs">
+  <button class="active" onclick="openTrainer('miguel')">Miguel</button>
+  <button onclick="openTrainer('cereaw')">Cereaw</button>
+  <button onclick="openTrainer('esposito')">Esposito</button>
+  <button onclick="openTrainer('benicio')">Benício</button>
+  <button onclick="openTrainer('vyper')">Vyper</button>
+  <button onclick="openTrainer('mijado')">Mijado</button>
+  <button onclick="openTrainer('voce')">Você</button>
+</div>
+
+<div class="container">
+
+  <div id="miguel" class="trainer planta active">
+    <h2>Miguel</h2><div class="meta">Elemento: Planta</div>
+    <div class="pokemon-list">
+      <div class="pokemon">Amoonguss</div><div class="pokemon">Chesnaught</div><div class="pokemon">Charizard</div>
+      <div class="pokemon">Appletun</div><div class="pokemon">Ferroseed</div>
+      <div class="pokemon legendary">Zacian</div><div class="pokemon">Rotom-Mow</div><div class="pokemon">Rookidee</div>
+    </div>
+  </div>
+
+  <div id="cereaw" class="trainer agua">
+    <h2>Cereaw</h2><div class="meta">Elemento: Água</div>
+    <div class="pokemon-list">
+      <div class="pokemon">Swampert</div><div class="pokemon">Cloyster</div><div class="pokemon">Toxapex</div>
+      <div class="pokemon legendary">Zekrom</div><div class="pokemon">Ferrothorn</div>
+      <div class="pokemon">Zapdos (Alola)</div><div class="pokemon legendary">Yveltal</div>
+      <div class="pokemon legendary">Xerneas</div><div class="pokemon">Volcarona</div><div class="pokemon">Gengar</div>
+    </div>
+  </div>
+
+  <div id="esposito" class="trainer agua">
+    <h2>Esposito</h2><div class="meta">Elemento: Água</div>
+    <div class="pokemon-list">
+      <div class="pokemon">Greninja</div><div class="pokemon">Gyarados</div><div class="pokemon">Barraskewda</div>
+      <div class="pokemon legendary">Lugia</div><div class="pokemon">Tapu Koko</div><div class="pokemon">Arcanine</div>
+      <div class="pokemon">Grimmsnarl</div><div class="pokemon">Chesnaught</div>
+      <div class="pokemon legendary">Rayquaza</div><div class="pokemon">Flygon</div>
+    </div>
+  </div>
+
+  <div id="benicio" class="trainer eletrico">
+    <h2>Benício</h2><div class="meta">Elemento: Elétrico</div>
+    <div class="pokemon-list">
+      <div class="pokemon legendary">Mewtwo</div><div class="pokemon legendary">Raikou</div>
+      <div class="pokemon legendary">Arceus</div><div class="pokemon">Salamence</div>
+      <div class="pokemon">Garchomp</div><div class="pokemon">Raichu</div>
+      <div class="pokemon">Greninja</div><div class="pokemon legendary">Zekrom</div>
+      <div class="pokemon legendary">Necrozma</div><div class="pokemon">Magnezone</div>
+    </div>
+  </div>
+
+  <div id="vyper" class="trainer psiquico">
+    <h2>Vyper</h2><div class="meta">Elemento: Psíquico</div>
+    <div class="pokemon-list">
+      <div class="pokemon legendary">Mewtwo</div><div class="pokemon">Metagross</div>
+      <div class="pokemon">Gardevoir</div><div class="pokemon legendary">Yveltal</div>
+      <div class="pokemon">Rotom</div><div class="pokemon">Blaziken</div>
+      <div class="pokemon legendary">Rayquaza</div><div class="pokemon">Tyranitar</div>
+      <div class="pokemon">Swampert</div><div class="pokemon">Gallade</div>
+    </div>
+  </div>
+
+  <div id="mijado" class="trainer psiquico">
+    <h2>Mijado</h2><div class="meta">Elemento: Psíquico</div>
+    <div class="pokemon-list">
+      <div class="pokemon">Metagross</div><div class="pokemon legendary">Kyogre</div>
+      <div class="pokemon legendary">Victini</div><div class="pokemon">Weavile</div>
+      <div class="pokemon">Gallade</div><div class="pokemon">Zeraora</div>
+      <div class="pokemon">Garchomp</div><div class="pokemon">Tyranitar</div>
+      <div class="pokemon">Mimikyu</div><div class="pokemon">Venusaur</div>
+    </div>
+  </div>
+
+  <div id="voce" class="trainer fogo">
+    <h2>Você</h2><div class="meta">Elemento: Fogo</div>
+    <div class="pokemon-list">
+      <div class="pokemon legendary">Heatran</div><div class="pokemon">Volcarona</div>
+      <div class="pokemon">Incineroar</div><div class="pokemon">Blaziken</div>
+      <div class="pokemon">Garchomp</div><div class="pokemon">Rillaboom</div>
+      <div class="pokemon">Tapu Fini</div><div class="pokemon">Dragapult</div>
+      <div class="pokemon">Zeraora</div><div class="pokemon">Aegislash</div>
+    </div>
+  </div>
+
+</div>
+
+<footer>Liga Pokémon • Pixelmon</footer>
+
+<script>
+function openTrainer(id) {
+  document.querySelectorAll('.trainer').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+
+</body>
+</html>
